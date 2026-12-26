@@ -73,7 +73,7 @@ public class EquipmentController {
             Map<String, Object> error = new HashMap<>();
             error.put("error", "Failed to retrieve equipment");
             error.put("message", e.getMessage());
-            error.put("hint", "Tables may not exist. Try calling POST /api/setup/debug/migrate to create missing tables.");
+            error.put("hint", "Tables may not exist. Restart the application to create missing tables.");
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
         }
     }

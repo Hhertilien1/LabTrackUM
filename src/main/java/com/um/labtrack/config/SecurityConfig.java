@@ -46,8 +46,6 @@ public class SecurityConfig {
                 // Public endpoints
                 .requestMatchers("/api/setup/**").permitAll()
                 .requestMatchers("/api/auth/login").permitAll()
-                // Debug endpoint (for testing - should be restricted in production)
-                .requestMatchers("/api/setup/debug/**").permitAll()
                 // All other endpoints are permitted - authentication is handled by custom AuthService in controllers
                 // This allows ADMIN and other roles to access all endpoints, with authorization checked in service layer
                 .anyRequest().permitAll()

@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 /**
@@ -41,53 +40,6 @@ public class SetupController {
         Map<String, Boolean> response = new HashMap<>();
         response.put("required", setupService.isSetupRequired());
         return ResponseEntity.ok(response);
-    }
-
-    /**
-     * Migrate database schema (adds missing columns).
-     * This is a one-time migration endpoint for testing.
-     *
-     * @return ResponseEntity with migration status
-     */
-    @PostMapping("/debug/migrate")
-    public ResponseEntity<?> migrateDatabase() {
-        try {
-            setupService.migrateDatabase();
-            Map<String, Object> response = new HashMap<>();
-            response.put("success", true);
-            response.put("message", "Database migration completed successfully");
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("error", e.getMessage());
-            error.put("message", "Migration failed: " + (e.getCause() != null ? e.getCause().getMessage() : e.getMessage()));
-            e.printStackTrace();
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
-        }
-    }
-
-    /**
-     * Get all users with passwords (for testing/debugging only).
-     * This endpoint is only accessible when setup is required or for debugging.
-     *
-     * @return ResponseEntity with list of all users including password hashes
-     */
-    @GetMapping("/debug/users")
-    public ResponseEntity<?> getAllUsersForDebug() {
-        try {
-            List<Map<String, Object>> users = setupService.getAllUsersForDebug();
-            Map<String, Object> response = new HashMap<>();
-            response.put("users", users);
-            response.put("count", users.size());
-            return ResponseEntity.ok(response);
-        } catch (Exception e) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("error", e.getMessage());
-            error.put("message", "Failed to retrieve users. Error: " + (e.getCause() != null ? e.getCause().getMessage() : e.getMessage()));
-            error.put("hint", "Try calling POST /api/setup/debug/migrate first to add missing columns");
-            e.printStackTrace(); // Log for debugging
-            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(error);
-        }
     }
 
     /**

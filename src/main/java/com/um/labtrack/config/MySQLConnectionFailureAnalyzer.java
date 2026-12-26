@@ -30,7 +30,7 @@ public class MySQLConnectionFailureAnalyzer extends AbstractFailureAnalyzer<SQLE
         if (msg.contains("Communications link failure") || cause.getClass().getName().contains("Communications")) {
             return new FailureAnalysis(
                 "Could not connect to MySQL. The server may be stopped or unreachable.",
-                "Start MySQL and check URL/username/password in application.properties (default: localhost:3306, user root).",
+                "Start MySQL, then check the URL in application.properties and DB_USERNAME/DB_PASSWORD in .env.",
                 cause
             );
         }
@@ -38,7 +38,7 @@ public class MySQLConnectionFailureAnalyzer extends AbstractFailureAnalyzer<SQLE
         if (msg.contains("link") || msg.contains("connection") || msg.contains("Connection")) {
             return new FailureAnalysis(
                 "MySQL connection failed: " + (msg.isEmpty() ? cause.getMessage() : msg),
-                "Check MySQL is running and application.properties (URL, username, password).",
+                "Check that MySQL is running, the URL in application.properties, and DB_USERNAME/DB_PASSWORD in .env.",
                 cause
             );
         }

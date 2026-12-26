@@ -8,10 +8,6 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-
 /**
  * Service for initial setup and bootstrap operations.
  * Handles first-run admin creation and setup state checks.
@@ -91,40 +87,8 @@ public class SetupService {
     }
 
     /**
-     * Get all users with password hashes (for debugging/testing only).
-     * WARNING: This exposes password hashes and should only be used for testing.
-     *
-     * @return List of all users with their password hashes
-     */
-    @org.springframework.transaction.annotation.Transactional(propagation = org.springframework.transaction.annotation.Propagation.REQUIRES_NEW, readOnly = true)
-    public List<Map<String, Object>> getAllUsersForDebug() {
-        List<User> users = userRepository.findAll();
-        List<Map<String, Object>> result = new java.util.ArrayList<>();
-        
-        for (User user : users) {
-            Map<String, Object> userMap = new HashMap<>();
-            userMap.put("id", user.getId() != null ? user.getId() : "N/A");
-            userMap.put("username", user.getUsername() != null ? user.getUsername() : "N/A");
-            userMap.put("fullName", user.getFullName() != null ? user.getFullName() : "N/A");
-            userMap.put("email", user.getEmail() != null ? user.getEmail() : "N/A");
-            userMap.put("role", user.getRole() != null ? user.getRole().toString() : "N/A");
-            userMap.put("active", user.getActive() != null ? user.getActive() : true);
-            userMap.put("passwordHash", user.getPassword() != null ? user.getPassword() : "N/A"); // Password hash (BCrypt)
-            // Format date as string to avoid serialization issues
-            if (user.getCreatedAt() != null) {
-                userMap.put("createdAt", user.getCreatedAt().toString());
-            } else {
-                userMap.put("createdAt", "N/A");
-            }
-            result.add(userMap);
-        }
-        
-        return result;
-    }
-
-    /**
      * Migrate database schema to add missing columns and create missing tables.
-     * This is a one-time migration for testing purposes.
+     * Runs automatically at startup; safe to run repeatedly.
      */
     @Transactional
     public void migrateDatabase() {
